@@ -90,7 +90,7 @@ export default function Hero() {
         ))}
       </div>
 
-      {/* Scroll hint */}
+    
       <div className="hero__scroll-hint">
         <span>Scroll to Explore</span>
         <div className="hero__scroll-line" />
