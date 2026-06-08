@@ -1,0 +1,58 @@
+.whyus__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.whyus-card {
+  padding: 36px 28px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.whyus-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--wine), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.whyus-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(201,164,107,0.5);
+}
+.whyus-card:hover::before { transform: scaleX(1); }
+
+.whyus-card__icon {
+  color: var(--wine);
+  margin-bottom: 20px;
+  transition: transform 0.35s ease;
+}
+.whyus-card:hover .whyus-card__icon { transform: scale(1.1) rotate(-5deg); }
+
+.whyus-card__title {
+  font-family: var(--ff-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.whyus-card__desc {
+  color: var(--text-mid);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) { .whyus__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .whyus__grid { grid-template-columns: 1fr; } .whyus-card { padding: 28px 22px; } }

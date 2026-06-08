@@ -1,0 +1,161 @@
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact__info-title {
+  font-family: var(--ff-heading);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.contact__info-title span { color: var(--wine); }
+
+.contact__info-text {
+  color: var(--text-mid);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.contact__detail {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.contact__detail-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  background: rgba(123,29,62,0.08);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wine);
+}
+
+.contact__detail-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  margin-bottom: 3px;
+}
+.contact__detail-value {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+  transition: color 0.2s;
+}
+a.contact__detail-value:hover { color: var(--wine); }
+
+.contact__detail-sub {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+}
+
+.contact__working-hours {
+  background: var(--bg-alt);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+}
+.contact__working-hours strong {
+  display: block;
+  font-family: var(--ff-heading);
+  font-size: 1rem;
+  color: var(--wine);
+  margin-bottom: 12px;
+}
+.contact__hours-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  font-size: 0.88rem;
+  color: var(--text-mid);
+}
+
+/* Map */
+.contact__map {
+  position: sticky;
+  top: 100px;
+}
+
+.contact__map-placeholder {
+  background: linear-gradient(135deg, #F4EFEA 0%, #EBE0D5 100%);
+  border-radius: var(--radius-lg);
+  height: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 2px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact__map-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.5;
+}
+
+.contact__map-pin {
+  color: var(--wine);
+  position: relative;
+  z-index: 1;
+  animation: pinBounce 1.5s ease infinite;
+}
+@keyframes pinBounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.contact__map-placeholder strong {
+  position: relative;
+  font-family: var(--ff-heading);
+  font-size: 1.2rem;
+  color: var(--text);
+  z-index: 1;
+}
+.contact__map-placeholder span {
+  position: relative;
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  z-index: 1;
+}
+.contact__directions {
+  margin-top: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .contact__grid { grid-template-columns: 1fr; gap: 48px; }
+  .contact__map { position: static; }
+  .contact__map-placeholder { height: 320px; }
+}
